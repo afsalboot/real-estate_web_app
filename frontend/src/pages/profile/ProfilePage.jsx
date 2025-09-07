@@ -4,23 +4,14 @@ import List from '../../components/list/List'
 import Chat from '../../components/chat/Chat'
 import { apiRequest } from '../../lib/apiRequest'
 import { Link, useNavigate } from 'react-router'
-import {AuthContext} from "../../context/AuthContext"
+import {AuthContext} from "../../context/AppContext"
 import { assets } from '../../assets/assets'
 
 function ProfilePage() {
 
     const {updateUser,currentUser} = useContext(AuthContext)
 
-    
-
-    console.log("updateUser", updateUser);
-console.log("currentUser", currentUser);
-
-
     const navigate = useNavigate();
-
-    
-    
 
     const handleLogout = async () =>{
         try{

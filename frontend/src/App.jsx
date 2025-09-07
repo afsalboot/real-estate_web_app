@@ -9,6 +9,7 @@ import LoginPage from './pages/loginPage/LoginPage'
 import RegisterPage from './pages/register/RegisterPage'
 import ProfileUpdate from './pages/ProfileUpdatePage/ProfileUpdate'
 import NewPostPage from './pages/newPostPage/NewPostPage'
+import List from './components/list/List'
 
 const App = () => {
 

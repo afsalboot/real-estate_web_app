@@ -36,7 +36,7 @@ const SearchBar = () => {
            <input type="text" name='location' placeholder='City Location' onChange={handleChange} /> 
            <input type="number" name='minPrice' min={0} max={10000000} placeholder='Min Price' onChange={handleChange} /> 
            <input type="number" name='maxPrice' min={0} max={10000000} placeholder='Max Price' onChange={handleChange} /> 
-           <Link to={`/list?`}>
+           <Link to={`/list`}>
            <button className='search-btn'>
             <img src={assets.search} alt="" />
            </button>

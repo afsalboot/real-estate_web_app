@@ -3,7 +3,7 @@ import "./loginPage.scss"
 import { Link, useNavigate } from 'react-router'
 import { assets } from '../../assets/assets'
 import {apiRequest} from '../../lib/apiRequest'
-import { AuthContext } from '../../context/AuthContext'
+import { AuthContext } from '../../context/AppContext'
 
 const LoginPage = () => {
 

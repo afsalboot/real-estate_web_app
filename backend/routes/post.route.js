@@ -14,11 +14,11 @@ const storage = multer.diskStorage({
 
   const upload = multer({ storage: storage });
 
-router.get("/",getPosts);
-router.get("/:id",getPost);
-router.post("/add", upload.array("images", 4), addPost);
-router.put("/:id",updatePost);
-router.delete("/:id",deletePost);
+router.get("/allpost",getPosts);
+router.get("/:postId",getPost);
+router.post("/add", upload.array("images"), addPost);
+router.put("/:postId",updatePost);
+router.delete("/:PostId",deletePost);
 
 
 

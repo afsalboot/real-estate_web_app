@@ -4,12 +4,15 @@ import {Link} from 'react-router'
 import {assets} from '../../assets/assets'
 
 const Card = ({ item }) => {
+
+  console.log("card item values",item);
+
   return (
     <div className='card'>
 
-      <Link to={`/${item?.id}`} className='imageContainer'>
+      <Link to={`/${item?._id}`} className='imageContainer'>
 
-      <img src={item?.images} alt="" />
+      <img src={item?.images?.[0]} alt="" />
 
       </Link>
 
@@ -17,7 +20,7 @@ const Card = ({ item }) => {
         
         <h2 className="title">
 
-          <Link to={`/${item?.id}`}>{item?.title}</Link>
+          <Link to={`/${item?._id}`}>{item?.title}</Link>
 
         </h2>
 

@@ -5,13 +5,14 @@ import { Link } from 'react-router'
 
 
 const Pin = ({item}) => {
+  console.log("pin item",item);
   return (
     <Marker position={[item.latitude,item.longitude]}>
         <Popup>
         <div className="popupContainer">
             <img src={item.images} alt="" />
             <div className="textContainer">
-                <Link to={`/${item.id}`}>{item.title}</Link>
+                <Link to={`/${item._id}`}>{item.title}</Link>
                 <span>{item.bedroom} bedroom</span>
                 <b>$ {item.price}</b>
             </div>

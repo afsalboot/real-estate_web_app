@@ -1,14 +1,38 @@
-import React from 'react'
+import React, { useEffect, useState } from 'react'
 import "./singlePage.scss"
 import Slider from '../../components/slider/Slider'
 import {singlePostData, userData} from '../../lib/dummyData'
 import {assets} from "../../assets/assets"
 import Map from '../../components/map/Map'
+import { tokenRequest } from '../../lib/apiRequest'
+import { useParams } from 'react-router'
 
 const SinglePage = () => {
+  
+  const [post, setPost] = useState(null);
+  const [error, setError] = useState("");
+ const {id}=useParams()
+
+  useEffect(() => {
+   
+    const fetchPost = async () => {
+      try {
+        const res = await tokenRequest.get(`/posts/${id}`);
+        setPost(res.data.post);
+      } catch (err) {
+        console.log(err.message);
+        setError("Failed to fetch post");
+      }
+    };
+
+    fetchPost();
+  }, [id]);
+
+  
+
   return (
     <div className='singlePage'>
-
+<h1>{id}</h1>
       <div className="details">
 
         <div className="wrapper">
@@ -110,7 +134,7 @@ const SinglePage = () => {
           </div>
           <p className="title">Location</p>
           <div className="mapContainer">
-            <Map items={singlePostData}/>
+            <Map items={singlePostData || []}/>
           </div>
           <div className="buttons">
             <img src={assets.save} alt="" />

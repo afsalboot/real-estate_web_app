@@ -1,6 +1,6 @@
 import { createContext, useEffect, useState } from "react";
 
-// Create context
+
 export const AuthContext = createContext();
 
 export const AuthContextProvider = ({ children }) => {
@@ -9,14 +9,13 @@ export const AuthContextProvider = ({ children }) => {
     JSON.parse(localStorage.getItem("userData")) || null
   );
 
+
   const updateUser = (data) => {
     setCurrentUser(data)
   }
 
-  console.log("settttt",currentUser)
-  console.log("uppppp",updateUser)
 
- 
+  
 
   useEffect(() => {
     if (currentUser) {

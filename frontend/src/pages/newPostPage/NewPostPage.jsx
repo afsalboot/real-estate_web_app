@@ -1,8 +1,10 @@
-import React, { useState } from 'react'
+import { useState } from 'react'
 import './newpostpage.scss'
-// import { Editor } from '@tinymce/tinymce-react';
 import {tokenRequest} from '../../lib/apiRequest';
+// import { Editor } from '@tinymce/tinymce-react';
 import { useNavigate } from 'react-router';
+
+
 
 
 
@@ -10,9 +12,7 @@ import { useNavigate } from 'react-router';
 
 const NewPostPage = () => {
   
-  const navigate = useNavigate()
-  
-  
+  const navigate = useNavigate()  
   const [images,setImages] = useState([])
   const [error,setError] = useState("")
   const [data,setData] = useState({
@@ -25,29 +25,31 @@ const NewPostPage = () => {
     bathroom: Number,
     latitude: String,
     longitude: String,
-    utilities: String,
-    pet: String,
+    utilities: "Owner is responsible",
+    pet: "Allowed",
     income: String,
     size: Number, 
     school: Number,
     bus: Number, 
     restaurant: Number, 
-    type: String, 
-    property: String,
+    type: "rent", 
+    property: "apartment",
     desc: String,
     
 
   })
 
-  const handleFileChange =(e)=>{
-    const files = Array.from(e.target.files);
-    setImages(files);
-  }
+  
 
-    
+    const handleFileChange =(e)=>{
+      const files = Array.from(e.target.files);
+      setImages(files);
+    }
 
     const handleChange = (e) => {
       const {name,value} = e.target
+      console.log("*********************",name,value);
+      
       setData({
         ...data, [name]: value
       })
@@ -56,17 +58,36 @@ const NewPostPage = () => {
     const handleSumbit = async (e)=>{
         e.preventDefault()
 
-        const datas =  {...data,images}
+        const formData = new FormData();
 
-        console.log('datas in add post', datas);
+        // Append all regular fields
+        for (const key in data) {
+          formData.append(key, data[key]);
+        }
+
+        const id = JSON.parse(localStorage.getItem("userData"));
+        const userId = id?._id;
+
+        if (!userId) {
+          setError("User not logged in");
+          return;
+        }
+
+        formData.append("userId", userId);
+
+        // Append all image files under field name 'images'
+        images.forEach((file) => {
+          formData.append("images", file); // field name must match backend: upload.array("images")
+        });
 
         try {
-            const res = await tokenRequest.post("/posts/add",datas,{
+            const res = await tokenRequest.post("/posts/add",formData,{
     headers: {
-      'Content-Type': 'multipart/form-data'
+      'Content-Type': 'multipart/form-data',
     }
     });
-    // navigate('/' + res.data.id)
+    navigate('/' + res.id)
+    
     console.log("data post page",data);
         } catch (err) {
             console.log(err.message);
@@ -95,25 +116,6 @@ const NewPostPage = () => {
             <div className="item description">
               <label htmlFor="desc">Description</label>
               <textarea className='editor' id='desc' onChange={handleChange} name='desc' />
-               {/* <Editor
-                    apiKey='zaoyzlvkr7cui159rz3y65croqj9f3jxv1oimnidkjixphye'
-                    onChange={setValue} 
-                    value={value}
-                    init={{
-                    height: 500,
-                    menubar: false,
-                    plugins: [
-                        'advlist', 'autolink', 'lists', 'link', 'image', 'charmap', 'preview',
-                        'anchor', 'searchreplace', 'visualblocks', 'code', 'fullscreen',
-                        'insertdatetime', 'media', 'table', 'code', 'help', 'wordcount'
-                    ],
-                    toolbar: 'undo redo | blocks | ' +
-                        'bold italic forecolor | alignleft aligncenter ' +
-                        'alignright alignjustify | bullist numlist outdent indent | ' +
-                        'removeformat | help',
-                    content_style: 'body { font-family:Helvetica,Arial,sans-serif; font-size:14px }'
-                    }}
-                /> */}
             </div>
             <div className="item">
               <label htmlFor="city">City</label>
@@ -138,9 +140,7 @@ const NewPostPage = () => {
             <div className="item">
               <label htmlFor="type">Type</label>
               <select onChange={handleChange} name="type">
-                <option value="rent" defaultChecked>
-                  Rent
-                </option>
+                <option value="rent" defaultChecked>Rent</option>
                 <option  value="buy">Buy</option>
               </select>
             </div>
@@ -190,8 +190,8 @@ const NewPostPage = () => {
               <input min={0} id="restaurant" name="restaurant" type="number" onChange={handleChange} />
             </div>
             <div className="item">
-              <label htmlFor="image">Upload Photo(Max-4)</label>
-              <input id="image" name="image" type="file" onChange={handleFileChange} multiple />
+              <label htmlFor="images">Upload Photo(Max-4)</label>
+              <input id="images" name="images" type="file" onChange={handleFileChange} multiple />
             </div>
             <div className="buttonContainer">
               <button className="sendButton">Add</button>
@@ -204,7 +204,7 @@ const NewPostPage = () => {
       </div>
       <div className="sideContainer">
         {images?.map((image,index)=>(
-            <img src={image} key={index} alt="" />
+            <img src={URL.createObjectURL(image)} key={index} alt={`Preview-${index}`} />
         ))}
       </div>
     </div>

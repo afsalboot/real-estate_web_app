@@ -2,7 +2,7 @@ import React, { useContext, useState } from 'react'
 import './navbar.scss'
 import { assets } from '../../assets/assets' 
 import { Link } from 'react-router'
-import { AuthContext } from '../../context/AuthContext'
+import { AuthContext } from '../../context/AppContext'
 
 const Navbar = () => {
 
@@ -20,7 +20,7 @@ const Navbar = () => {
       <div className='left'>
         <Link to='/' className='logo'>
           <img src={assets.logo} alt="" />
-          <span>NewEstate</span>
+          <span>R-ESTATE</span>
         </Link>
         <Link className='a' to='/'>Home</Link>
         <Link className='a' to='/about'>About</Link>

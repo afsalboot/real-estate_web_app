@@ -1,6 +1,6 @@
 import React, { useContext, useState } from 'react';
 import './profileUpdate.scss';
-import { AuthContext } from '../../context/AuthContext';
+import { AuthContext } from '../../context/AppContext';
 import { assets } from '../../assets/assets';
 import   {tokenRequest}  from '../../lib/apiRequest';
 import { useNavigate } from 'react-router';

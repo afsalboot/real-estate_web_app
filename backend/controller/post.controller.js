@@ -22,7 +22,7 @@ const getPosts = async (req,res) => {
 }
 
 const getPost = async (req,res) => {
-    const id = req.params.id
+    const id = req.params.postId
     try{
         const post = await Post.findById(id)
 
@@ -33,10 +33,10 @@ const getPost = async (req,res) => {
 }
 
 const addPost = async (req, res) => {
-  const body = req.body;
-//   const tokenUserId = userId;
 
-console.log('#####',body);
+  console.log("add post body",req.body);
+  console.log("add post files",req.files);
+
 
 
   if (!req.files || req.files.length === 0) {
@@ -54,22 +54,16 @@ console.log('#####',body);
       imageUrls.push(uploadedImage.secure_url);
     }
 
-    // const newPost = new Post({
-    //   ...body.postData,
-    //   userId: tokenUserId,
-    //   postDetails: body.postDetails,
-    // });
-
-    const newPost = new Post({...body, images: imageUrls})
+    const newPost = new Post({...req.body, images: imageUrls})
 
 
 
     await newPost.save();
-
+    console.log("post created:",newPost);
     return res.status(200).json({ message: "Post created successfully", post: newPost });
   } catch (err) {
-    console.error('Post creation error:', err);
-    return res.status(500).json({ message: "Failed to add post" });
+    console.error('Post creation error:', err.message);
+    return res.status(500).json({ err: err.message, message: "Failed to add post" });
   }
 };
 
@@ -82,7 +76,7 @@ const updatePost = async (req,res) => {
 }
 
 const deletePost = async (req,res) => {
-    const id = req.params.id;
+    const id = req.params.postId;
 
     console.log('post id :',id);
 
